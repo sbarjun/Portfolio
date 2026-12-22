@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arjun Baskar | Senior Product Engineer & Full Stack Developer</title>
+    <meta name="description" content="Personal portfolio of Arjun Baskar, Senior Product Engineer & Full Stack Developer specializing in Java, Spring Boot, Microservices, React.js, WMS, DOMS, and Aramex & enterprise integrations.">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        slateBg: '#F8FAFC',
+                        accentBlue: {
+                            50: '#EFF6FF',
+                            100: '#DBEAFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                            700: '#1D4ED8',
+                        },
+                        accentOrange: {
+                            50: '#FFF7ED',
+                            100: '#FFEDD5',
+                            500: '#F97316',
+                            600: '#EA580C',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03)',
+                        'card-hover': '0 14px 28px -6px rgba(59, 130, 246, 0.12), 0 6px 12px -4px rgba(15, 23, 42, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom subtle animations and utilities */
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle grid pattern background for hero */
+        .hero-pattern {
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Toast notification animation */
+        #toast {
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+        }
+    </style>
+</head>
+<body class="selection:bg-accentBlue-100 selection:text-accentBlue-700 overflow-x-hidden">
+
+    <!-- ==================== NAVIGATION BAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Logo / Name -->
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-accentBlue-600 text-white flex items-center justify-center font-heading font-bold text-lg shadow-sm group-hover:bg-accentBlue-700 transition-colors">
+                    AB
+                </div>
+                <span class="font-heading font-bold text-slate-900 text-lg tracking-tight">Arjun Baskar<span class="text-accentOrange-500">.</span></span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                <a href="#about" class="hover:text-accentBlue-600 transition-colors">About</a>
+                <a href="#experience" class="hover:text-accentBlue-600 transition-colors">Experience</a>
+                <a href="#skills" class="hover:text-accentBlue-600 transition-colors">Skills</a>
+                <a href="#education" class="hover:text-accentBlue-600 transition-colors">Education</a>
+                <a href="#contact" class="px-4 py-2 rounded-lg bg-accentOrange-500 text-white hover:bg-accentOrange-600 transition-all shadow-sm hover:shadow font-semibold">Contact Me</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-5 pt-2 pb-5 shadow-lg">
+            <div class="flex flex-col space-y-3 text-base font-medium text-slate-700">
+                <a href="#about" class="mobile-link py-2 px-3 rounded-lg hover:bg-accentBlue-50 hover:text-accentBlue-600 transition-colors">About</a>
+                <a href="#experience" class="mobile-link py-2 px-3 rounded-lg hover:bg-accentBlue-50 hover:text-accentBlue-600 transition-colors">Experience</a>
+                <a href="#skills" class="mobile-link py-2 px-3 rounded-lg hover:bg-accentBlue-50 hover:text-accentBlue-600 transition-colors">Skills</a>
+                <a href="#education" class="mobile-link py-2 px-3 rounded-lg hover:bg-accentBlue-50 hover:text-accentBlue-600 transition-colors">Education</a>
+                <a href="#contact" class="mobile-link mt-2 py-2.5 px-4 text-center rounded-lg bg-accentOrange-500 text-white font-semibold hover:bg-accentOrange-600 transition-colors">Contact Me</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="hero" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 lg:pt-44 lg:pb-32 overflow-hidden">
+            <!-- Subtle dot pattern background -->
+            <div class="absolute inset-0 hero-pattern opacity-45 pointer-events-none"></div>
+            <!-- Soft gradient glow blobs -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-accentBlue-100/60 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 -left-24 w-80 h-80 bg-accentOrange-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-3xl">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-sm mb-6 reveal active">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-xs sm:text-sm font-medium text-slate-700">Open to Work &bull; Chennai, Tamil Nadu, India</span>
+                    </div>
+
+                    <!-- Name & Headline -->
+                    <h1 class="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.12] mb-5 reveal active">
+                        Hi, I'm <span class="text-accentBlue-600">Arjun Baskar</span>
+                    </h1>
+
+                    <p class="font-heading font-semibold text-base sm:text-lg lg:text-xl text-slate-700 leading-relaxed mb-5 reveal active">
+                        Senior Product Engineer <span class="text-accentOrange-500 mx-1">|</span> Java Backend &amp; Full Stack Developer <span class="text-accentOrange-500 mx-1">|</span> Java 8/11, Spring Boot, Microservices <span class="text-accentOrange-500 mx-1">|</span> React.js, JavaScript, JSP, HTML5 &amp; CSS3 <span class="text-accentOrange-500 mx-1">|</span> Oracle &amp; PostgreSQL
+                    </p>
+
+                    <!-- Brief Intro -->
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mb-9 reveal active">
+                        Senior Product Engineer with ~6 years of experience architecting scalable Java 8/11 and Spring Boot microservices, full-stack web features (React.js, JavaScript, JSP, HTML5, CSS3), and Oracle/PostgreSQL data layers—paired with hands-on middleware integrations, observability, and carrier shipment workflows across <strong class="text-slate-800">WMS</strong>, <strong class="text-slate-800">DOMS</strong>, and <strong class="text-slate-800">Aramex</strong> (plus Parcel Enterprise, Last Mile, and USS).
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 reveal active">
+                        <a href="#experience" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accentOrange-500 hover:bg-accentOrange-600 text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow-md transition-all transform hover:-translate-y-0.5">
+                            <span>View Experience</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#skills" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-accentBlue-50 text-accentBlue-600 border border-accentBlue-200 font-semibold text-sm sm:text-base shadow-sm transition-all transform hover:-translate-y-0.5">
+                            <span>Explore Skills</span>
+                        </a>
+                        <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm sm:text-base shadow-sm transition-all transform hover:-translate-y-0.5">
+                            <span>Contact Me</span>
+                            <i class="fa-regular fa-envelope text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Stats Bar -->
+                <div class="mt-14 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 reveal">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-soft">
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-accentBlue-600">~6 Yrs</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Engineering Experience</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-soft">
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">Java 8/11</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Spring Boot &amp; Microservices</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-soft">
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-accentOrange-500">WMS / DOMS</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Backend, UI &amp; Aramex APIs</div>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200/70 shadow-soft">
+                        <div class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">Oracle / PG</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Database Optimization</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT ME SECTION ==================== -->
+        <section id="about" class="py-20 bg-white border-y border-slate-200/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    <!-- Left Heading Column -->
+                    <div class="lg:col-span-4 reveal">
+                        <span class="inline-block px-3 py-1 rounded-full bg-accentBlue-50 text-accentBlue-600 text-xs font-semibold uppercase tracking-wider mb-3">About Me</span>
+                        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight leading-tight">
+                            Building reliable systems that scale.
+                        </h2>
+                        <div class="mt-6 flex items-center gap-3 text-sm text-slate-600 font-medium">
+                            <div class="w-10 h-10 rounded-xl bg-accentOrange-50 text-accentOrange-500 flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Based in</div>
+                                <div class="text-slate-800">Chennai, Tamil Nadu, India</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Content Column -->
+                    <div class="lg:col-span-8 space-y-5 text-slate-600 text-base sm:text-lg leading-relaxed reveal">
+                        <p>
+                            Over the past <strong class="text-slate-900 font-semibold">~6 years at Softeon India Pvt. Ltd.</strong>, I have progressed steadily from <strong class="text-slate-900 font-semibold">Software Engineer</strong> to <strong class="text-slate-900 font-semibold">Product Engineer</strong>, and now <strong class="text-accentBlue-600 font-semibold">Senior Product Engineer</strong>. Across <strong class="text-slate-900 font-semibold">WMS</strong> and <strong class="text-slate-900 font-semibold">DOMS</strong>, I have contributed to both backend microservices and frontend development.
+                        </p>
+                        <p>
+                            My core expertise spans end-to-end application development, API integration, and database performance tuning across <strong class="text-slate-900 font-semibold">Oracle Database and PostgreSQL</strong>. I specialize in architecting scalable microservices and engineering resilient middleware and carrier shipment workflows, including <strong class="text-slate-900 font-semibold">Aramex</strong>, Parcel Enterprise, Last Mile, and USS.
+                        </p>
+
+                        <!-- Highlight Cards -->
+                        <div class="grid sm:grid-cols-2 gap-4 pt-4">
+                            <div class="p-4 rounded-xl bg-slateBg border border-slate-200/70 flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-accentBlue-100 text-accentBlue-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-layer-group text-sm"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-semibold text-slate-900 text-sm">Full-Stack &amp; Microservices</h3>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Java 8/11, Spring Boot, React.js, JavaScript, JSP, HTML5 &amp; CSS3 across WMS &amp; DOMS.</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slateBg border border-slate-200/70 flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-accentOrange-100 text-accentOrange-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-chart-line text-sm"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-heading font-semibold text-slate-900 text-sm">Integrations &amp; Observability</h3>
+                                    <p class="text-xs sm:text-sm text-slate-500 mt-1">Aramex &amp; carrier APIs, middleware payload analysis, logging, monitoring &amp; metrics.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EXPERIENCE SECTION (TIMELINE) ==================== -->
+        <section id="experience" class="py-20 bg-slateBg">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-14 reveal">
+                    <span class="inline-block px-3 py-1 rounded-full bg-accentOrange-50 text-accentOrange-600 text-xs font-semibold uppercase tracking-wider mb-3">Career Journey</span>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">Professional Experience</h2>
+                    <p class="text-slate-600 mt-3 text-base sm:text-lg">A track record of technical growth, enterprise product delivery, and systems integration.</p>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="relative border-l-2 border-accentBlue-200 ml-3 sm:ml-6 space-y-12">
+
+                    <!-- Role 1: Softeon India Pvt. Ltd. -->
+                    <div class="relative pl-7 sm:pl-10 reveal">
+                        <!-- Timeline Node -->
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accentBlue-600 ring-4 ring-white shadow-sm"></div>
+
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-soft hover:shadow-card-hover transition-shadow duration-300">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                                <div>
+                                    <h3 class="font-heading font-bold text-xl sm:text-2xl text-slate-900">Softeon India Pvt. Ltd.</h3>
+                                    <div class="text-sm text-slate-500 font-medium mt-0.5 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-location-dot text-accentOrange-500 text-xs"></i> Chennai, TN
+                                    </div>
+                                </div>
+                                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-accentBlue-50 text-accentBlue-700 text-xs sm:text-sm font-semibold border border-accentBlue-100 self-start">
+                                    Jan 2021 – Present
+                                </span>
+                            </div>
+
+                            <!-- Role Progression Banner -->
+                            <div class="flex flex-wrap items-center gap-2 p-3 sm:p-3.5 rounded-xl bg-slateBg border border-slate-200/70 mb-6 text-xs sm:text-sm font-medium">
+                                <span class="text-slate-600">Software Engineer</span>
+                                <i class="fa-solid fa-arrow-right text-accentOrange-500 text-[11px]"></i>
+                                <span class="text-slate-700">Product Engineer</span>
+                                <i class="fa-solid fa-arrow-right text-accentOrange-500 text-[11px]"></i>
+                                <span class="px-2.5 py-0.5 rounded-md bg-accentBlue-600 text-white font-semibold">Senior Product Engineer</span>
+                            </div>
+
+                            <!-- Key Highlights -->
+                            <ul class="space-y-3.5 text-slate-600 text-sm sm:text-base leading-relaxed">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-accentBlue-500 mt-1 shrink-0 text-sm"></i>
+                                    <span>Developed and maintained scalable enterprise backend and frontend modules across <strong class="text-slate-800">WMS and DOMS</strong> using <strong class="text-slate-800">Java 8/11, Spring Boot, Microservices, React.js, JavaScript, JSP, HTML5, and CSS3</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-accentBlue-500 mt-1 shrink-0 text-sm"></i>
+                                    <span>Worked on <strong class="text-slate-800">middleware-based integrations</strong> between Softeon applications and external systems, handling interface configurations, payload analysis, and API request/response processing.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-accentBlue-500 mt-1 shrink-0 text-sm"></i>
+                                    <span>Engineered and troubleshot <strong class="text-slate-800">carrier shipment integrations</strong>, including <span class="text-accentBlue-700 font-medium">Aramex, Parcel Enterprise, Last Mile, and USS</span> workflows.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-accentBlue-500 mt-1 shrink-0 text-sm"></i>
+                                    <span>Optimized relational database queries and schemas across <strong class="text-slate-800">Oracle Database and PostgreSQL</strong> to improve system performance and scalability.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-check text-accentBlue-500 mt-1 shrink-0 text-sm"></i>
+                                    <span>Implemented <strong class="text-slate-800">logging, monitoring, and metrics &amp; analytics</strong> solutions to enhance application reliability and observability.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: NIT Research Internship -->
+                    <div class="relative pl-7 sm:pl-10 reveal">
+                        <!-- Timeline Node -->
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-accentOrange-500 ring-4 ring-white shadow-sm"></div>
+
+                        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 shadow-soft hover:shadow-card-hover transition-shadow duration-300">
+                            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+                                <div>
+                                    <h3 class="font-heading font-bold text-xl text-slate-900">NIT Research Internship</h3>
+                                    <div class="text-sm text-accentOrange-600 font-semibold mt-0.5">Research Intern</div>
+                                </div>
+                                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-accentOrange-50 text-accentOrange-700 text-xs sm:text-sm font-semibold border border-accentOrange-100 self-start">
+                                    Academic Research
+                                </span>
+                            </div>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Contributed to foundational computing projects, strengthening core problem-solving, analytical thinking, and computer science research fundamentals.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+        <section id="skills" class="py-20 bg-white border-y border-slate-200/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-14 reveal">
+                    <span class="inline-block px-3 py-1 rounded-full bg-accentBlue-50 text-accentBlue-600 text-xs font-semibold uppercase tracking-wider mb-3">Technical Arsenal</span>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">Skills &amp; Technologies</h2>
+                    <p class="text-slate-600 mt-3 text-base sm:text-lg">Categorized toolkit used to design, build, integrate, and monitor enterprise-grade software.</p>
+                </div>
+
+                <!-- Skills Grid -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Category 1: Backend & Core -->
+                    <div class="bg-slateBg rounded-2xl p-6 border border-slate-200/70 hover:border-accentBlue-200 transition-colors reveal">
+                        <div class="w-11 h-11 rounded-xl bg-accentBlue-100 text-accentBlue-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-server text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Backend &amp; Core</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Java 8/11</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Spring Boot</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Microservices</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Backend Development</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Application Development</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">APIs &amp; Webservices</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Frontend -->
+                    <div class="bg-slateBg rounded-2xl p-6 border border-slate-200/70 hover:border-accentBlue-200 transition-colors reveal">
+                        <div class="w-11 h-11 rounded-xl bg-accentOrange-100 text-accentOrange-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-code text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Frontend</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">React.js</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">JSP</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">HTML5</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">CSS3</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Databases -->
+                    <div class="bg-slateBg rounded-2xl p-6 border border-slate-200/70 hover:border-accentBlue-200 transition-colors reveal">
+                        <div class="w-11 h-11 rounded-xl bg-accentBlue-100 text-accentBlue-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-database text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Databases</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">SQL / Relational Databases</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Oracle Database</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">PostgreSQL</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 4: Integrations & Domains -->
+                    <div class="bg-slateBg rounded-2xl p-6 border border-slate-200/70 hover:border-accentBlue-200 transition-colors md:col-span-2 lg:col-span-2 reveal">
+                        <div class="w-11 h-11 rounded-xl bg-accentOrange-100 text-accentOrange-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-network-wired text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Integrations, Domains &amp; Architecture</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">WMS (Backend &amp; Frontend)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">DOMS (Backend &amp; Frontend)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Middleware-based Integrations</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Carrier Integrations (Aramex, Parcel Enterprise, Last Mile, USS)</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Scalability</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 5: Engineering & Ops -->
+                    <div class="bg-slateBg rounded-2xl p-6 border border-slate-200/70 hover:border-accentBlue-200 transition-colors reveal">
+                        <div class="w-11 h-11 rounded-xl bg-accentBlue-100 text-accentBlue-600 flex items-center justify-center mb-4">
+                            <i class="fa-solid fa-sliders text-lg"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 mb-4">Engineering &amp; Ops</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Logging &amp; Monitoring</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Metrics &amp; Analytics</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Interface Configuration</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200/80 text-slate-700 text-xs sm:text-sm font-medium shadow-sm">Payload Analysis</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== EDUCATION SECTION ==================== -->
+        <section id="education" class="py-20 bg-slateBg">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="inline-block px-3 py-1 rounded-full bg-accentOrange-50 text-accentOrange-600 text-xs font-semibold uppercase tracking-wider mb-3">Academic Background</span>
+                    <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">Education</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- M.Sc. Card -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex items-start gap-4 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-accentBlue-50 text-accentBlue-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-semibold text-accentOrange-600 bg-accentOrange-50 px-2.5 py-0.5 rounded-full mb-2">2017 – 2019</span>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-slate-900">M.Sc. in Computer Science</h3>
+                            <p class="text-slate-600 text-sm sm:text-base mt-1">Central University of Tamil Nadu, Thiruvarur</p>
+                        </div>
+                    </div>
+
+                    <!-- B.Sc. Card -->
+                    <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-soft hover:shadow-card-hover transition-all duration-300 flex items-start gap-4 reveal">
+                        <div class="w-12 h-12 rounded-xl bg-accentBlue-50 text-accentBlue-600 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-book-open text-xl"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-semibold text-accentOrange-600 bg-accentOrange-50 px-2.5 py-0.5 rounded-full mb-2">2014 – 2017</span>
+                            <h3 class="font-heading font-bold text-lg sm:text-xl text-slate-900">B.Sc. in Computer Science</h3>
+                            <p class="text-slate-600 text-sm sm:text-base mt-1">Thiru. Vi. Ka. Govt. Arts &amp; Science College, Thiruvarur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT SECTION ==================== -->
+        <section id="contact" class="py-20 bg-white border-t border-slate-200/60">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid lg:grid-cols-12 gap-12">
+                    <!-- Contact Info Column -->
+                    <div class="lg:col-span-5 reveal">
+                        <span class="inline-block px-3 py-1 rounded-full bg-accentBlue-50 text-accentBlue-600 text-xs font-semibold uppercase tracking-wider mb-3">Get In Touch</span>
+                        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight mb-4">Let's connect &amp; build something great.</h2>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+                            Open to work for Java Backend and Full Stack opportunities. Whether you want to discuss backend architecture, WMS/DOMS workflows, or Aramex &amp; carrier integrations, feel free to drop a message.
+                        </p>
+
+                        <!-- Direct Links -->
+                        <div class="space-y-4">
+                            <a href="mailto:sbarjun14@gmail.com" class="flex items-center gap-4 p-4 rounded-xl bg-slateBg border border-slate-200/70 hover:border-accentBlue-300 hover:bg-accentBlue-50/40 transition-all group">
+                                <div class="w-11 h-11 rounded-lg bg-white border border-slate-200/80 text-accentOrange-500 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                    <i class="fa-regular fa-envelope text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium text-slate-400">Email</div>
+                                    <div class="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-accentBlue-600 transition-colors">sbarjun14@gmail.com</div>
+                                </div>
+                            </a>
+
+                            <a href="https://www.linkedin.com/in/sbarjun/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-slateBg border border-slate-200/70 hover:border-accentBlue-300 hover:bg-accentBlue-50/40 transition-all group">
+                                <div class="w-11 h-11 rounded-lg bg-white border border-slate-200/80 text-accentBlue-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                    <i class="fa-brands fa-linkedin-in text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium text-slate-400">LinkedIn</div>
+                                    <div class="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-accentBlue-600 transition-colors">linkedin.com/in/sbarjun</div>
+                                </div>
+                            </a>
+
+                            <a href="https://github.com/sbarjun" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-xl bg-slateBg border border-slate-200/70 hover:border-accentBlue-300 hover:bg-accentBlue-50/40 transition-all group">
+                                <div class="w-11 h-11 rounded-lg bg-white border border-slate-200/80 text-slate-800 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                    <i class="fa-brands fa-github text-lg"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-medium text-slate-400">GitHub</div>
+                                    <div class="text-sm sm:text-base font-semibold text-slate-800 group-hover:text-accentBlue-600 transition-colors">github.com/sbarjun</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form Column -->
+                    <div class="lg:col-span-7 reveal">
+                        <form id="contact-form" class="bg-slateBg p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-soft space-y-5">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-slate-700 mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accentBlue-500/30 focus:border-accentBlue-500 transition-all">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-slate-700 mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accentBlue-500/30 focus:border-accentBlue-500 transition-all">
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-slate-700 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Hi Arjun, I'd like to connect regarding..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accentBlue-500/30 focus:border-accentBlue-500 transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-accentOrange-500 hover:bg-accentOrange-600 text-white font-semibold shadow-sm hover:shadow transition-all transform hover:-translate-y-0.5">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-slateBg border-t border-slate-200/80 py-8">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <p>Copyright &copy; 2026 <span class="font-semibold text-slate-700">Arjun Baskar</span>. All rights reserved.</p>
+            <div class="flex items-center gap-5">
+                <a href="#hero" class="hover:text-accentBlue-600 transition-colors flex items-center gap-1.5 font-medium">
+                    <span>Back to top</span>
+                    <i class="fa-solid fa-arrow-up text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <div class="w-7 h-7 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check text-sm"></i>
+            </div>
+            <div>
+                <div class="font-semibold text-sm">Message Sent!</div>
+                <div class="text-xs text-slate-300">Thanks for reaching out, I'll get back to you soon.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Navigation Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.toggle('hidden');
+                menuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'fa-solid fa-bars text-xl';
+                });
+            });
+
+            // 2. Scroll Reveal Animation using Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 3. Interactive Contact Form Submission with Toast
+            const contactForm = document.getElementById('contact-form');
+            const toast = document.getElementById('toast');
+            let toastTimeout;
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Reset form fields
+                contactForm.reset();
+
+                // Show toast notification
+                toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                    toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+                }, 4000);
+            });
+        });
+    </script>
+</body>
+</html>
